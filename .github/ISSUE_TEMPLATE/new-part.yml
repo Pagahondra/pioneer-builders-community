@@ -1,0 +1,36 @@
+name: New part / Neues Teil
+description: Announce a new hat, clothing, shoes, backpack, tool … you want to build / Ein neues Teil ankündigen
+labels: ["new part"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please read [CONTRIBUTING.md](https://github.com/Pagahondra/pioneer-builders-community/blob/main/CONTRIBUTING.md) first. Contributions are free for everyone in the base game, and you get a credit. / Danke! Bitte lies zuerst CONTRIBUTING.md. Beiträge sind für alle kostenlos im Grundspiel, und du wirst genannt.
+  - type: dropdown
+    id: slot
+    attributes:
+      label: Slot / Platz
+      options: [Hat, Top, Under (shirt), Bottom, Shoes, Acc (accessory), Held (right hand), HeldL (left hand), Hair, Prop]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Part name / Name des Teils
+      placeholder: Hat_beret
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea / Idee
+      description: What does it look like? Reference sketch (your own) welcome. / Wie sieht es aus? Eigene Skizze willkommen.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm / Bestätigung
+      options:
+        - label: I will build it myself and have read LICENSE.md and CLA.md / Ich baue es selbst und habe LICENSE.md und CLA.md gelesen
+          required: true

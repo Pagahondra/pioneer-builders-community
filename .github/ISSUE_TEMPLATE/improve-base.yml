@@ -1,0 +1,34 @@
+name: Improvement of the base / Verbesserung Basis
+description: Propose a change to basis.blend (body, skeleton, weights, animations) / Änderung an basis.blend vorschlagen
+labels: ["base"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A change to `figur/basis.blend` affects **every part and every animation**. Please explain it before you build it. / Eine Änderung an `figur/basis.blend` wirkt auf **jedes Teil und jede Animation**. Bitte erkläre sie, bevor du sie baust.
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want to change? / Was möchtest du ändern?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why? (what is wrong now, picture/pose) / Warum? (was ist jetzt falsch, Bild/Pose)
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: What else does it change? / Was ändert sich dadurch noch?
+      description: Names, weights, animations, existing parts … / Namen, Gewichte, Animationen, bestehende Teile …
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm / Bestätigung
+      options:
+        - label: I will not rename bones, objects or actions / Ich benenne keine Knochen, Objekte oder Aktionen um
+          required: true
+        - label: I have read LICENSE.md and CLA.md / Ich habe LICENSE.md und CLA.md gelesen
+          required: true
