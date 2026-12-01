@@ -1,0 +1,146 @@
+# Prüft Beiträge: check_part.py auf jedes geänderte/neue Teil, bei Änderung an der Basis auf alle Teile; rendert eine Vorschau.
+# Checks contributions: check_part.py on every changed/new part (all parts when the base changes) and renders a preview.
+# Sicherheit / security: `pull_request` (nicht pull_request_target), nur lesende Rechte, keine Secrets, nur offizielle GitHub-Actions.
+name: Check parts
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: "5.2.4"          # gleiche Version wie im Spiel-Projekt / same version as the game project
+  BLENDER_SHA256: "2fd14c50987426897ba60237ee996edf2b4151f4b1a72a460ca20be58c1d2d86"
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write     # nur für den Kommentar; bei Pull Requests aus Forks gibt GitHub ohnehin nur Leserechte / comment only; forks get read-only anyway
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select files to check
+        id: select
+        run: |
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          mkdir -p out
+          python3 tools/ci_select.py "$BASE" "${{ github.sha }}" out
+          echo "mode=$(cat out/mode.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Blender
+        if: steps.select.outputs.mode != 'none'
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Download Blender (official release)
+        if: steps.select.outputs.mode != 'none' && steps.cache.outputs.cache-hit != 'true'
+        run: |
+          MINOR="${BLENDER_VERSION%.*}"
+          curl -fsSL -o blender.tar.xz "https://download.blender.org/release/Blender${MINOR}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          echo "${BLENDER_SHA256}  blender.tar.xz" | sha256sum -c -
+          mkdir -p ~/blender
+          tar -xJf blender.tar.xz -C ~/blender --strip-components=1
+          rm blender.tar.xz
+
+      - name: System libraries for headless Blender
+        if: steps.select.outputs.mode != 'none'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libxext6 \
+            libgl1-mesa-dri mesa-vulkan-drivers xvfb
+          echo "$HOME/blender" >> "$GITHUB_PATH"
+
+      - name: Check parts (check_part.py)
+        id: check
+        if: steps.select.outputs.mode != 'none'
+        run: |
+          set +e
+          PARTS=$(cat out/parts.txt | tr '\n' ' ')
+          TEMPLATES=$(cat out/templates.txt | tr '\n' ' ')
+          : > out/check.log
+          STATUS=0
+          if [ -n "$PARTS" ]; then
+            blender -b --factory-startup --python-exit-code 1 -P tools/check_part.py -- $PARTS 2>&1 | tee -a out/check.log
+            [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
+          fi
+          if [ -n "$TEMPLATES" ]; then
+            blender -b --factory-startup --python-exit-code 1 -P tools/check_part.py -- --vorlage $TEMPLATES 2>&1 | tee -a out/check.log
+            [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
+          fi
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+
+      - name: Render preview (Workbench)
+        id: render
+        if: always() && steps.select.outputs.mode != 'none'
+        continue-on-error: true
+        run: |
+          mkdir -p out/preview
+          if [ "${{ steps.select.outputs.mode }}" = "all" ]; then
+            xvfb-run -a blender -b --factory-startup --python-exit-code 1 -P tools/render_preview.py -- --showcase out/preview --size 600
+          else
+            while read -r PART; do
+              [ -n "$PART" ] || continue
+              ID=$(basename "$PART" .blend)
+              xvfb-run -a blender -b --factory-startup --python-exit-code 1 -P tools/render_preview.py -- --part "$PART" --out "out/preview/$ID.png" --size 600 \
+                || echo "Preview failed for $PART"
+            done < out/render.txt
+          fi
+          ls -la out/preview
+
+      - name: Upload preview and log
+        if: always() && steps.select.outputs.mode != 'none'
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-and-log
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Pioneer Builders – part check"
+            echo
+            echo "Mode / Modus: \`$(cat out/mode.txt)\`"
+            echo
+            if [ -s out/problems.txt ]; then echo "### Problems / Probleme"; sed 's/^/- /' out/problems.txt; echo; fi
+            if [ -s out/parts.txt ]; then echo "Checked / Geprüft:"; sed 's/^/- `/; s/$/`/' out/parts.txt; echo; fi
+            if [ -s out/check.log ]; then
+              echo "### Result / Ergebnis"
+              echo '```'
+              grep -E "ERROR|WARNING|FEHLER|WARNUNG|EN:|RESULT|errors|ERGEBNIS" out/check.log | grep -v OpenColorIO | head -80
+              echo '```'
+            fi
+            echo "Preview images / Vorschaubilder: artifact **preview-and-log** (bottom of this page / unten auf dieser Seite)."
+          } >> "$GITHUB_STEP_SUMMARY"
+          cp "$GITHUB_STEP_SUMMARY" out/summary.md
+
+      - name: Comment on the pull request (best effort)
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          { cat out/summary.md; echo; echo "[Run / Lauf]($RUN)"; } > out/comment.md
+          gh pr comment "${{ github.event.pull_request.number }}" --edit-last --create-if-none --body-file out/comment.md
+
+      - name: Fail on problems
+        if: always()
+        run: |
+          if [ -s out/problems.txt ]; then echo "Rule violations, see summary"; exit 1; fi
+          if [ "${{ steps.check.outputs.status }}" = "1" ]; then echo "check_part.py reported errors"; exit 1; fi
+          echo "OK"

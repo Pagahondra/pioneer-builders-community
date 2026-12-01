@@ -1,0 +1,11 @@
+name: Question / Frage
+description: Ask how something works / Eine Frage stellen
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question / Deine Frage
+      description: Blender version, what you tried, error message of check_part.py (copy the text) / Blender-Version, was du versucht hast, Fehlermeldung von check_part.py (Text kopieren)
+    validations:
+      required: true

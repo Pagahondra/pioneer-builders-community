@@ -1,0 +1,25 @@
+# Der Pull Request muss das CLA-Kästchen abgehakt haben. / The pull request must have the CLA box ticked.
+# Nur lesend, keine Secrets, kein fremder Code; der Text des Pull Requests wird als Umgebungsvariable gelesen (nie in den Skripttext eingesetzt).
+name: CLA checkbox
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  cla:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: CLA box ticked?
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$PR_BODY" | grep -Eiq '^[[:space:]]*[-*][[:space:]]*\[[xX]\][[:space:]]+I have read CLA\.md and agree'; then
+            echo "CLA box is ticked. / CLA-Kästchen ist abgehakt."
+          else
+            echo "::error::Please tick the box 'I have read CLA.md and agree' in the pull request description (see CLA.md). / Bitte setze im Text des Pull Requests den Haken bei 'I have read CLA.md and agree' (siehe CLA.md)."
+            exit 1
+          fi

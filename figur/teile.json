@@ -1,0 +1,340 @@
+{
+ "version": 1,
+ "hinweis": "Automatisch aus dem Spiel-Repo erzeugt (tools/community/sync_public.py), nicht von Hand ändern. / Generated from the game repo, do not edit by hand. braucht = Teil funktioniert nur zusammen mit … / needs …; passt_zu = Form ist darauf abgestimmt / shape fits …; verdeckt_koerper = Körperteile, die das Spiel unter dem Teil ausblendet / body parts the game hides under the part; aktionen = Aktionen der Basis, die das Teil nutzen / actions of the base that use the part.",
+ "basis": {
+  "datei": "basis.blend",
+  "objekte": [
+   "Body_Calf",
+   "Body_Foot",
+   "Body_Hand",
+   "Body_Hips",
+   "Body_LowerArm",
+   "Body_Neck",
+   "Body_Shoulder",
+   "Body_Thigh",
+   "Body_Torso",
+   "Body_UpperArm",
+   "Body_Wrist",
+   "Eyebrows",
+   "Eyes",
+   "Eyes_Shine",
+   "Face_Mouth",
+   "Head",
+   "Player"
+  ],
+  "knochen": 67,
+  "aktionen": [
+   "Blink",
+   "CarryL_Clipboard_Loop",
+   "CarryL_Roll_Loop",
+   "CarryR_Cup_Loop",
+   "CarryR_Phone_Loop",
+   "CarryR_Tool_Loop",
+   "Crouch_Fwd_Loop",
+   "Crouch_Idle_Loop",
+   "Dance_Loop",
+   "Editor_TugSleeve_L",
+   "Editor_TugSleeve_R",
+   "Editor_Wave_L",
+   "Editor_Wave_R",
+   "Fixing_Kneeling",
+   "Idle_LookAround",
+   "Idle_Loop",
+   "Idle_Sip",
+   "Idle_Talking_Loop",
+   "Idle_Yawn_L",
+   "Idle_Yawn_R",
+   "Interact",
+   "Jog_Fwd_Loop",
+   "Jump_Land",
+   "Jump_Loop",
+   "Jump_Start",
+   "PickUp_Table",
+   "Push_Loop",
+   "React_Cheer",
+   "React_Scare",
+   "React_Scratch_L",
+   "React_Scratch_R",
+   "Sitting_Enter",
+   "Sitting_Exit",
+   "Sitting_Idle_Loop",
+   "Sprint_Loop",
+   "Walk_Loop",
+   "Work_Hammer",
+   "Work_Measure",
+   "Work_Plan",
+   "Work_Write"
+  ]
+ },
+ "vorlagen": [
+  {
+   "datei": "vorlage_neues_teil.blend"
+  },
+  {
+   "datei": "vorlage_hut.blend"
+  }
+ ],
+ "teile": [
+  {
+   "id": "Acc_backpack",
+   "datei": "teile/Acc_backpack.blend",
+   "platz": "Acc",
+   "sammlung": "Zubehoer",
+   "objekte": [
+    "Acc_backpack_Main",
+    "Acc_backpack_Pocket",
+    "Acc_backpack_Strap",
+    "Acc_backpack_StrapR"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [],
+   "gewichtet_an": [
+    "neck_01",
+    "spine_02",
+    "spine_03"
+   ],
+   "verdeckt_koerper": []
+  },
+  {
+   "id": "Bottom_cargo",
+   "datei": "teile/Bottom_cargo.blend",
+   "platz": "Bottom",
+   "sammlung": "Hosen",
+   "objekte": [
+    "Bottom_cargo_Belt",
+    "Bottom_cargo_Buckle",
+    "Bottom_cargo_Main",
+    "Bottom_cargo_MainPocket",
+    "Bottom_cargo_MainPocketR"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [],
+   "gewichtet_an": [
+    "calf_l",
+    "calf_r",
+    "foot_l",
+    "foot_r",
+    "lowerarm_l",
+    "lowerarm_r",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "upperarm_l",
+    "upperarm_r"
+   ],
+   "verdeckt_koerper": [
+    "Body_Hips",
+    "Body_Thigh",
+    "Body_Calf"
+   ]
+  },
+  {
+   "id": "Hair_short",
+   "datei": "teile/Hair_short.blend",
+   "platz": "Hair",
+   "sammlung": "Haare",
+   "objekte": [
+    "Hair_Short",
+    "Hair_ShortAhoge",
+    "Hair_ShortHat"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [
+    "Hat_*"
+   ],
+   "hut_varianten": [
+    "Hair_ShortHat"
+   ],
+   "unter_hut_ausgeblendet": [
+    "Hair_ShortAhoge"
+   ],
+   "gewichtet_an": [
+    "Head"
+   ],
+   "verdeckt_koerper": []
+  },
+  {
+   "id": "Hat_beanie",
+   "datei": "teile/Hat_beanie.blend",
+   "platz": "Hat",
+   "sammlung": "Huete",
+   "objekte": [
+    "Hat_beanie_Main"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [
+    "Hair_short"
+   ],
+   "gewichtet_an": [
+    "Head"
+   ],
+   "verdeckt_koerper": []
+  },
+  {
+   "id": "Hat_hardhat",
+   "datei": "teile/Hat_hardhat.blend",
+   "platz": "Hat",
+   "sammlung": "Huete",
+   "objekte": [
+    "Hat_hardhat_Main"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [
+    "Hair_short"
+   ],
+   "gewichtet_an": [
+    "Head"
+   ],
+   "verdeckt_koerper": []
+  },
+  {
+   "id": "Held_coffee",
+   "datei": "teile/Held_coffee.blend",
+   "platz": "Held",
+   "sammlung": "Hand_rechts",
+   "objekte": [
+    "Held_coffee_Coffee",
+    "Held_coffee_Main",
+    "Steam_coffee"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [],
+   "aktionen": [
+    "CarryR_Cup_Loop"
+   ],
+   "gewichtet_an": [
+    "hand_r"
+   ],
+   "verdeckt_koerper": []
+  },
+  {
+   "id": "Held_hammer",
+   "datei": "teile/Held_hammer.blend",
+   "platz": "Held",
+   "sammlung": "Hand_rechts",
+   "objekte": [
+    "Held_hammer_Handle",
+    "Held_hammer_Main"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [],
+   "aktionen": [
+    "CarryR_Tool_Loop",
+    "Work_Hammer"
+   ],
+   "gewichtet_an": [
+    "hand_r"
+   ],
+   "verdeckt_koerper": []
+  },
+  {
+   "id": "Shoes_boots",
+   "datei": "teile/Shoes_boots.blend",
+   "platz": "Shoes",
+   "sammlung": "Schuhe",
+   "objekte": [
+    "Shoes_boots_Main",
+    "Shoes_boots_Sole"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [],
+   "gewichtet_an": [
+    "calf_l",
+    "calf_r",
+    "foot_l",
+    "foot_r",
+    "thigh_l",
+    "thigh_r"
+   ],
+   "verdeckt_koerper": [
+    "Body_Foot"
+   ]
+  },
+  {
+   "id": "Top_hoodie",
+   "datei": "teile/Top_hoodie.blend",
+   "platz": "Top",
+   "sammlung": "Oberteile",
+   "objekte": [
+    "Top_hoodie_Main",
+    "Top_hoodie_MainCuff",
+    "Top_hoodie_MainHood",
+    "Top_hoodie_MainPocket"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [],
+   "gewichtet_an": [
+    "hand_l",
+    "hand_r",
+    "index_01_l",
+    "index_01_r",
+    "lowerarm_l",
+    "lowerarm_r",
+    "neck_01",
+    "pelvis",
+    "pinky_01_l",
+    "pinky_01_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "thumb_02_l",
+    "thumb_02_r",
+    "upperarm_l",
+    "upperarm_r"
+   ],
+   "verdeckt_koerper": [
+    "Body_Torso",
+    "Body_Shoulder",
+    "Body_UpperArm",
+    "Body_LowerArm"
+   ]
+  },
+  {
+   "id": "Under_short",
+   "datei": "teile/Under_short.blend",
+   "platz": "Under",
+   "sammlung": "Unterhemd",
+   "objekte": [
+    "Under_short_Main",
+    "Under_short_MainCollar",
+    "Under_short_MainCuff"
+   ],
+   "braucht": [],
+   "genutzt_von": [],
+   "passt_zu": [],
+   "gewichtet_an": [
+    "lowerarm_l",
+    "lowerarm_r",
+    "neck_01",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "upperarm_l",
+    "upperarm_r"
+   ],
+   "verdeckt_koerper": [
+    "Body_Torso",
+    "Body_Shoulder"
+   ]
+  }
+ ]
+}
