@@ -1,3 +1,5 @@
+![Pioneer Builders – Brücken bauen mit echter Statik · Build bridges with real engineering](docs/img/banner.jpg)
+
 # Pioneer Builders – Community Character Kit
 
 [English](#english) | [Deutsch](#deutsch)
