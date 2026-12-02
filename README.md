@@ -4,10 +4,11 @@
 
 [English](#english) | [Deutsch](#deutsch)
 
-![The little engineer with a hard hat, hoodie, backpack and hammer](docs/img/look_hardhat.png)
-![The same engineer with a beanie and a coffee cup](docs/img/look_beanie.png)
+![The little engineer in the game look: hard hat, hoodie, cargo trousers, boots, backpack and hammer – front, three-quarter and back view](docs/img/look_hardhat.png)
+![The same engineer in the game look with a beanie, T-shirt and a coffee cup – front, three-quarter and back view](docs/img/look_beanie.png)
+![Close-up of the head: short hair without a hat, with the beanie and with the hard hat](docs/img/look_head.png)
 
-*Preview renders (flat colours, not the in-game toon look). / Vorschaubilder (flache Farben, nicht der Toon-Look im Spiel).*
+*Rendered in the in-game look (toon shader, outlines, storybook light) with the example parts of this kit. / Im Spiel-Look gerendert (Toon-Shader, Umrisse, Bilderbuch-Licht) mit den Beispiel-Teilen dieses Kits.*
 
 ---
 
