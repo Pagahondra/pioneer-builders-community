@@ -120,6 +120,12 @@ def bone_names(player):
     return {b.name for b in player.data.bones}
 
 
+# Knochennamen des alten 67er-Skeletts (bis 22.12.2026). Teile, die noch daran gewichtet sind, legt der Export auf das neue Skelett um
+# (Zuordnung in skelett.json → alt_zu_neu); bis zum Umgewichten zählen sie hier als Gewicht, mit Hinweis.
+OLD_BONE = re.compile(r"^(root|pelvis|spine_0[1-3]|neck_01|Head|eye_[lr]|clavicle_[lr]|upperarm_[lr]|lowerarm_[lr]|hand_[lr]|thigh_[lr]|calf_[lr]"
+                      r"|foot_[lr]|ball(_leaf)?_[lr]|(index|middle|ring|pinky|thumb)_0\d(_leaf)?_[lr])$")
+
+
 def find_player():
     """Das Skelett: im Teil der Link aus der Basis, im zusammengesetzten Export das lokale Objekt."""
     cands = [o for o in bpy.data.objects if o.name == SKELETT and o.type == 'ARMATURE']
@@ -141,9 +147,12 @@ def check_objects(objs, player, rep, influences=True):
             rep.err("ohne Skelett (Armature-Modifikator fehlt): " + o.name)
             continue
         names = [vg.name for vg in o.vertex_groups]
+        legacy = {n for n in names if n not in bones and OLD_BONE.match(n)} if "Hips" in bones else set()
+        if legacy:
+            rep.warn("%d Gruppen mit alten Knochennamen (vor 22.12.2026, der Export legt sie um; beim Umgewichten ersetzen): %s" % (len(legacy), o.name))
         bad_sum, too_many, dropped = [], 0, 0.0
         for v in o.data.vertices:
-            w = sorted((g.weight for g in v.groups if names[g.group] in bones and g.weight > 0), reverse=True)
+            w = sorted((g.weight for g in v.groups if (names[g.group] in bones or names[g.group] in legacy) and g.weight > 0), reverse=True)
             if abs(sum(w) - 1.0) > 0.01:
                 bad_sum.append(v.index)
             if len(w) > MAX_EINFLUESSE:
