@@ -128,6 +128,7 @@ def assemble(part_ids, extra_hide):
 
 
 def set_pose(player, part_ids, pose):
+    auto = pose is None
     if pose is None:
         for pid in part_ids:
             for key, act in POSES.items():
@@ -138,10 +139,16 @@ def set_pose(player, part_ids, pose):
                 break
     if pose:
         act = bpy.data.actions.get(pose)
-        if act is None:
+        if act is None and auto:
+            # Seit dem neuen Skelett (22.12.2026) liegen keine Aktionen mehr in basis.blend: Vorschau dann in der Ruhelage
+            # / since the new skeleton (22.12.2026) basis.blend holds no actions: preview in the rest pose
+            print("HINWEIS/NOTE: Aktion „%s“ nicht in basis.blend, Ruhelage / action not in basis.blend, rest pose" % pose)
+            pose = None
+        elif act is None:
             raise SystemExit("Aktion „%s“ gibt es nicht in basis.blend / no such action" % pose)
-        player.animation_data.action = act
-        bpy.context.scene.frame_set(1)
+        else:
+            player.animation_data.action = act
+            bpy.context.scene.frame_set(1)
     bpy.context.view_layer.update()
     return pose
 
