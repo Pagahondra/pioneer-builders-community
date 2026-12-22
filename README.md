@@ -4,6 +4,17 @@
 
 [English](#english) | [Deutsch](#deutsch)
 
+> [!WARNING]
+> **Character rework in progress (December 2026).** The character is being rebuilt from the ground up: body first, then a new,
+> leaner skeleton with new animations, then the clothes. The base in this repo changes with every round, and the pictures below
+> still show the old character. **Please hold off on new parts until this note says the new base is ready** – otherwise your part
+> may no longer fit. Ideas and sketches are welcome any time on [Discord](https://discord.gg/MexpXbz2g4).
+>
+> **Die Spielfigur wird überarbeitet (Dezember 2026).** Sie wird gerade von Grund auf neu gebaut: zuerst der Körper, danach ein neues,
+> schlankeres Skelett mit neuen Animationen, zuletzt die Kleidung. Die Basis hier ändert sich mit jeder Runde, die Bilder unten zeigen
+> noch die alte Figur. **Bitte mit neuen Teilen warten, bis hier steht, dass die neue Basis fertig ist** – sonst passt dein Teil
+> später nicht mehr. Ideen und Skizzen sind auf [Discord](https://discord.gg/MexpXbz2g4) jederzeit willkommen.
+
 ![The little engineer in the game look: hard hat, hoodie, cargo trousers, boots, backpack and hammer – front, three-quarter and back view](docs/img/look_hardhat.png)
 ![The same engineer in the game look with a beanie, T-shirt and a coffee cup – front, three-quarter and back view](docs/img/look_beanie.png)
 ![Close-up of the head: short hair without a hat, with the beanie and with the hard hat](docs/img/look_head.png)
