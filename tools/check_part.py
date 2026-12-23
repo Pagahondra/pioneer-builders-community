@@ -30,6 +30,8 @@ CLOTH = ("Top_", "Bottom_", "Shoes_", "Hat_", "Acc_")   # Hüllen: ohne Stoffdic
 # Polygonbudget je Platz = Dreiecke des Teils im Export (mit Solidify). Richtwert: 1,25 × größtes vorhandenes Teil des Platzes (Stand 01.12.2026:
 # Acc 5568 Mittens, Bottom 13760 Joggers, Hair 58036 Bob, Hat 5856 Hardhat, Held 194 Coffee, HeldL 192 Blueprint, Prop 428 Ruler,
 # Shoes 8168 Gummistiefel, Top 26232 Onesie, Under 16312 Langarm). Darüber = Fehler, ab 80 % Warnung.
+# Fassungen eines Teils je Oberteil-Dicke (cosmetics.json „top_variant“): Objekte mit dieser Endung ersetzen die Grundfassung
+FASSUNGEN = ("Snug", "Jacket", "Puffy")
 BUDGET_TRIS = {"Acc": 7000, "Bottom": 17200, "Hair": 72600, "Hat": 7400, "Held": 250, "HeldL": 250, "Prop": 550, "Shoes": 10300, "Top": 32800, "Under": 20400}
 ERLAUBTE_BILDER = {"T_Hawaii", "T_Plaid", "T_Stains"}   # eigene 256-px-Muster des Projekts (Hawaii, Karo, Ölflecken)
 MAX_BILD_PX = 512
@@ -120,12 +122,6 @@ def bone_names(player):
     return {b.name for b in player.data.bones}
 
 
-# Knochennamen des alten 67er-Skeletts (bis 22.12.2026). Teile, die noch daran gewichtet sind, legt der Export auf das neue Skelett um
-# (Zuordnung in skelett.json → alt_zu_neu); bis zum Umgewichten zählen sie hier als Gewicht, mit Hinweis.
-OLD_BONE = re.compile(r"^(root|pelvis|spine_0[1-3]|neck_01|Head|eye_[lr]|clavicle_[lr]|upperarm_[lr]|lowerarm_[lr]|hand_[lr]|thigh_[lr]|calf_[lr]"
-                      r"|foot_[lr]|ball(_leaf)?_[lr]|(index|middle|ring|pinky|thumb)_0\d(_leaf)?_[lr])$")
-
-
 def find_player():
     """Das Skelett: im Teil der Link aus der Basis, im zusammengesetzten Export das lokale Objekt."""
     cands = [o for o in bpy.data.objects if o.name == SKELETT and o.type == 'ARMATURE']
@@ -147,12 +143,9 @@ def check_objects(objs, player, rep, influences=True):
             rep.err("ohne Skelett (Armature-Modifikator fehlt): " + o.name)
             continue
         names = [vg.name for vg in o.vertex_groups]
-        legacy = {n for n in names if n not in bones and OLD_BONE.match(n)} if "Hips" in bones else set()
-        if legacy:
-            rep.warn("%d Gruppen mit alten Knochennamen (vor 22.12.2026, der Export legt sie um; beim Umgewichten ersetzen): %s" % (len(legacy), o.name))
         bad_sum, too_many, dropped = [], 0, 0.0
         for v in o.data.vertices:
-            w = sorted((g.weight for g in v.groups if (names[g.group] in bones or names[g.group] in legacy) and g.weight > 0), reverse=True)
+            w = sorted((g.weight for g in v.groups if names[g.group] in bones and g.weight > 0), reverse=True)
             if abs(sum(w) - 1.0) > 0.01:
                 bad_sum.append(v.index)
             if len(w) > MAX_EINFLUESSE:
@@ -173,8 +166,34 @@ def check_objects(objs, player, rep, influences=True):
         for m in sols:
             if m.use_even_offset and o.name.startswith(CLOTH + ("Under_",)):   # Haare dürfen (Volumen), Kleidung nicht (Spieße)
                 rep.err("Solidify mit Even Offset (verursacht Spieße an Schnittkanten): " + o.name)
+            elif m.use_even_offset:
+                spike = solidify_spike(o)
+                if spike > 4 * abs(m.thickness):
+                    rep.err("Solidify mit Even Offset wirft Spieße bis %.0f mm (Knicke im Netz, z. B. nach der Passform; Even Offset aus "
+                            "oder Netz glätten): %s" % (1000 * spike, o.name))
             if not 0.002 <= abs(m.thickness) <= 0.03:
                 rep.warn("Solidify-Dicke %.1f mm ungewöhnlich (Stoff 6–11 mm): %s" % (m.thickness * 1000, o.name))
+
+
+def solidify_spike(o):
+    """Weitester Versatz eines Punkts durch die Modifikatoren außer Armature (m): Solidify mit Even Offset teilt an Knicken durch einen
+    kleinen Kosinus und wirft einzelne Punkte meterweit hinaus (lange Haare 23.12.2026: 5 m, dünner Strich quer durchs Bild)."""
+    arm = [m for m in o.modifiers if m.type == 'ARMATURE' and m.show_viewport]
+    for m in arm:
+        m.show_viewport = False
+    try:
+        e = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        me = e.to_mesh()
+        n0 = len(o.data.vertices)
+        P0 = [v.co.copy() for v in o.data.vertices]
+        far = 0.0
+        for i, v in enumerate(me.vertices[:2 * n0]):
+            far = max(far, (v.co - P0[i % n0]).length)
+        e.to_mesh_clear()
+    finally:
+        for m in arm:
+            m.show_viewport = True
+    return far
 
 
 def check_mesh_hygiene(o, rep):
@@ -297,7 +316,8 @@ def check_part_file(path, rep, vorlage=False, extra_images=()):
                 continue
             if mat.library is None and not any(n.type == 'BSDF_PRINCIPLED' for n in (mat.node_tree.nodes if mat.node_tree else [])):
                 rep.err("Material %s ohne Principled BSDF (nur dessen Werte gehen in die glTF-Ausgabe)" % mat.name)
-            if mat.library is None and mat.name != "M_" + o.name:
+            base = next((o.name[:-len(f)] for f in FASSUNGEN if o.name.endswith(f)), o.name)   # Fassung teilt das Material
+            if mat.library is None and mat.name not in ("M_" + o.name, "M_" + base):
                 rep.warn("Materialname %s ≠ M_%s (Schema M_<Objektname>)" % (mat.name, o.name))
         check_mesh_hygiene(o, rep)
     check_objects(meshes, player, rep)
@@ -318,11 +338,18 @@ def check_part_file(path, rep, vorlage=False, extra_images=()):
     # --- Polygonbudget
     dg = bpy.context.evaluated_depsgraph_get()
     tris = 0
+    per_variant = {}   # Fassungen je Oberteil-Dicke (Endung Snug/Jacket/Puffy): im Spiel ist nur eine sichtbar → größte zählt
     for o in meshes:
         oe = o.evaluated_get(dg)
         me = oe.to_mesh()
-        tris += len(me.loop_triangles)
+        v = next((s for s in FASSUNGEN if o.name.endswith(s)), None)
+        if v:
+            per_variant[v] = per_variant.get(v, 0) + len(me.loop_triangles)
+        else:
+            tris += len(me.loop_triangles)
         oe.to_mesh_clear()
+    if per_variant:   # Grundfassung (ohne Endung) gegen die größte Fassung
+        tris = max([tris] + list(per_variant.values()))
     platz = expected_prefix(pid)[0]
     budget = BUDGET_TRIS.get(platz)
     if budget is not None and not vorlage:

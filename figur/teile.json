@@ -23,7 +23,8 @@
    "Player"
   ],
   "knochen": 24,
-  "aktionen": []
+  "aktionen": [],
+  "animationen": "animationen.blend"
  },
  "vorlagen": [
   {
@@ -41,17 +42,32 @@
    "sammlung": "Zubehoer",
    "objekte": [
     "Acc_backpack_Main",
+    "Acc_backpack_MainJacket",
+    "Acc_backpack_MainPuffy",
+    "Acc_backpack_MainSnug",
     "Acc_backpack_Pocket",
+    "Acc_backpack_PocketJacket",
+    "Acc_backpack_PocketPuffy",
+    "Acc_backpack_PocketSnug",
     "Acc_backpack_Strap",
-    "Acc_backpack_StrapR"
+    "Acc_backpack_StrapJacket",
+    "Acc_backpack_StrapPuffy",
+    "Acc_backpack_StrapR",
+    "Acc_backpack_StrapRJacket",
+    "Acc_backpack_StrapRPuffy",
+    "Acc_backpack_StrapRSnug",
+    "Acc_backpack_StrapSnug"
    ],
    "braucht": [],
    "genutzt_von": [],
    "passt_zu": [],
    "gewichtet_an": [
-    "neck_01",
-    "spine_02",
-    "spine_03"
+    "Chest",
+    "Hips",
+    "LeftShoulder",
+    "Neck",
+    "RightShoulder",
+    "Spine"
    ],
    "verdeckt_koerper": []
   },
@@ -71,20 +87,18 @@
    "genutzt_von": [],
    "passt_zu": [],
    "gewichtet_an": [
-    "calf_l",
-    "calf_r",
-    "foot_l",
-    "foot_r",
-    "lowerarm_l",
-    "lowerarm_r",
-    "pelvis",
-    "spine_01",
-    "spine_02",
-    "spine_03",
-    "thigh_l",
-    "thigh_r",
-    "upperarm_l",
-    "upperarm_r"
+    "Hips",
+    "LeftFoot",
+    "LeftLowerArm",
+    "LeftLowerLeg",
+    "LeftUpperArm",
+    "LeftUpperLeg",
+    "RightFoot",
+    "RightLowerArm",
+    "RightLowerLeg",
+    "RightUpperArm",
+    "RightUpperLeg",
+    "Spine"
    ],
    "verdeckt_koerper": [
     "Body_Hips",
@@ -171,7 +185,7 @@
     "CarryR_Cup_Loop"
    ],
    "gewichtet_an": [
-    "hand_r"
+    "RightHand"
    ],
    "verdeckt_koerper": []
   },
@@ -192,7 +206,7 @@
     "Work_Hammer"
    ],
    "gewichtet_an": [
-    "hand_r"
+    "RightHand"
    ],
    "verdeckt_koerper": []
   },
@@ -209,12 +223,12 @@
    "genutzt_von": [],
    "passt_zu": [],
    "gewichtet_an": [
-    "calf_l",
-    "calf_r",
-    "foot_l",
-    "foot_r",
-    "thigh_l",
-    "thigh_r"
+    "LeftFoot",
+    "LeftLowerLeg",
+    "LeftUpperLeg",
+    "RightFoot",
+    "RightLowerLeg",
+    "RightUpperLeg"
    ],
    "verdeckt_koerper": [
     "Body_Foot"
@@ -235,27 +249,20 @@
    "genutzt_von": [],
    "passt_zu": [],
    "gewichtet_an": [
-    "hand_l",
-    "hand_r",
-    "index_01_l",
-    "index_01_r",
-    "lowerarm_l",
-    "lowerarm_r",
-    "neck_01",
-    "pelvis",
-    "pinky_01_l",
-    "pinky_01_r",
-    "spine_01",
-    "spine_02",
-    "spine_03",
-    "thigh_l",
-    "thigh_r",
-    "thumb_01_l",
-    "thumb_01_r",
-    "thumb_02_l",
-    "thumb_02_r",
-    "upperarm_l",
-    "upperarm_r"
+    "Chest",
+    "Hips",
+    "LeftHand",
+    "LeftLowerArm",
+    "LeftShoulder",
+    "LeftUpperArm",
+    "LeftUpperLeg",
+    "Neck",
+    "RightHand",
+    "RightLowerArm",
+    "RightShoulder",
+    "RightUpperArm",
+    "RightUpperLeg",
+    "Spine"
    ],
    "verdeckt_koerper": [
     "Body_Torso",
@@ -278,17 +285,18 @@
    "genutzt_von": [],
    "passt_zu": [],
    "gewichtet_an": [
-    "lowerarm_l",
-    "lowerarm_r",
-    "neck_01",
-    "pelvis",
-    "spine_01",
-    "spine_02",
-    "spine_03",
-    "thigh_l",
-    "thigh_r",
-    "upperarm_l",
-    "upperarm_r"
+    "Chest",
+    "Hips",
+    "LeftLowerArm",
+    "LeftShoulder",
+    "LeftUpperArm",
+    "LeftUpperLeg",
+    "Neck",
+    "RightLowerArm",
+    "RightShoulder",
+    "RightUpperArm",
+    "RightUpperLeg",
+    "Spine"
    ],
    "verdeckt_koerper": [
     "Body_Torso",
