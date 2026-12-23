@@ -4,16 +4,14 @@
 
 [English](#english) | [Deutsch](#deutsch)
 
-> [!WARNING]
-> **Character rework in progress (December 2026).** The character is being rebuilt from the ground up: body first, then a new,
-> leaner skeleton with new animations, then the clothes. The base in this repo changes with every round, and the pictures below
-> still show the old character. **Please hold off on new parts until this note says the new base is ready** – otherwise your part
-> may no longer fit. Ideas and sketches are welcome any time on [Discord](https://discord.gg/MexpXbz2g4).
+> [!NOTE]
+> **The new character is ready (December 2026):** new body, a slim 24-bone skeleton (Godot humanoid names), re-fitted clothing and the
+> animations in `figur/animationen.blend`. Parts made for the old 67-bone character need to be re-weighted to the new skeleton –
+> check them with `tools/check_part.py`. Questions: [Discord](https://discord.gg/MexpXbz2g4).
 >
-> **Die Spielfigur wird überarbeitet (Dezember 2026).** Sie wird gerade von Grund auf neu gebaut: zuerst der Körper, danach ein neues,
-> schlankeres Skelett mit neuen Animationen, zuletzt die Kleidung. Die Basis hier ändert sich mit jeder Runde, die Bilder unten zeigen
-> noch die alte Figur. **Bitte mit neuen Teilen warten, bis hier steht, dass die neue Basis fertig ist** – sonst passt dein Teil
-> später nicht mehr. Ideen und Skizzen sind auf [Discord](https://discord.gg/MexpXbz2g4) jederzeit willkommen.
+> **Die neue Spielfigur ist fertig (Dezember 2026):** neuer Körper, schlankes 24-Knochen-Skelett (Godot-Humanoid-Namen), angepasste
+> Kleidung und die Animationen in `figur/animationen.blend`. Teile für die alte 67-Knochen-Figur müssen auf das neue Skelett
+> umgewichtet werden – prüfe sie mit `tools/check_part.py`. Fragen: [Discord](https://discord.gg/MexpXbz2g4).
 
 ![The little engineer in the game look: hard hat, hoodie, cargo trousers, boots, backpack and hammer – front, three-quarter and back view](docs/img/look_hardhat.png)
 ![The same engineer in the game look with a beanie, T-shirt and a coffee cup – front, three-quarter and back view](docs/img/look_beanie.png)
@@ -29,7 +27,7 @@
 
 This repository contains everything you need:
 
-- the **base character** (body, skeleton with 67 bones, 40 animations),
+- the **base character** (body, skeleton with 24 bones, 40+ animations),
 - two **templates** for a new part,
 - **example parts** to learn from,
 - a **checker** (`tools/check_part.py`) and a **preview renderer** (`tools/render_preview.py`),
@@ -43,7 +41,8 @@ This repository contains everything you need:
 
 | Path | Content |
 |---|---|
-| `figur/basis.blend` | the base: body, face, skeleton `Player`, all animations, preview camera |
+| `figur/basis.blend` | the base: body, face, skeleton `Player`, preview camera |
+| `figur/animationen.blend` | all animations (actions, each with an NLA track) |
 | `figur/vorlage_neues_teil.blend` | empty template for any part (instructions in the text block `ANLEITUNG`) |
 | `figur/vorlage_hut.blend` | template with a finished, weighted example hat |
 | `figur/teile/*.blend` | the example parts (below) – each file links the body and skeleton from `basis.blend` |
@@ -96,7 +95,7 @@ The team reviews it (style, fit, quality). Accepted parts are added to the game 
 
 Dieses Repository enthält alles, was du dafür brauchst:
 
-- die **Basisfigur** (Körper, Skelett mit 67 Knochen, 40 Animationen),
+- die **Basisfigur** (Körper, Skelett mit 24 Knochen, 40+ Animationen),
 - zwei **Vorlagen** für ein neues Teil,
 - **Beispiel-Teile** zum Lernen,
 - einen **Prüfer** (`tools/check_part.py`) und einen **Vorschau-Renderer** (`tools/render_preview.py`),
@@ -110,7 +109,8 @@ Dieses Repository enthält alles, was du dafür brauchst:
 
 | Pfad | Inhalt |
 |---|---|
-| `figur/basis.blend` | die Basis: Körper, Gesicht, Skelett `Player`, alle Animationen, Vorschau-Kamera |
+| `figur/basis.blend` | die Basis: Körper, Gesicht, Skelett `Player`, Vorschau-Kamera |
+| `figur/animationen.blend` | alle Animationen (Aktionen mit je einer NLA-Spur) |
 | `figur/vorlage_neues_teil.blend` | leere Vorlage für jedes Teil (Anleitung im Textblock `ANLEITUNG`) |
 | `figur/vorlage_hut.blend` | Vorlage mit fertig gewichtetem Beispiel-Hut |
 | `figur/teile/*.blend` | die Beispiel-Teile (unten) – jede Datei verlinkt Körper und Skelett aus `basis.blend` |

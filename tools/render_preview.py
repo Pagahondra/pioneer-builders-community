@@ -26,6 +26,7 @@ from mathutils import Vector
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 FIGUR = os.path.join(ROOT, "figur")
 BASIS = os.path.join(FIGUR, "basis.blend")
+ANIMATIONEN = os.path.join(FIGUR, "animationen.blend")
 DEFAULT_LOOK = ["Under_short", "Bottom_cargo", "Shoes_boots", "Hair_short"]
 # Körperteile, die ein Teil dieses Platzes im Spiel ausblendet (sonst stechen Haut und Kleidung durch) / body parts hidden by a part of this slot
 HIDES = {
@@ -139,15 +140,22 @@ def set_pose(player, part_ids, pose):
                 break
     if pose:
         act = bpy.data.actions.get(pose)
+        if act is None:
+            # Aktionen liegen in figur/animationen.blend (seit dem schlanken Skelett) / actions live in figur/animationen.blend
+            with bpy.data.libraries.load(ANIMATIONEN, link=False) as (src, dst):
+                if pose in src.actions:
+                    dst.actions = [pose]
+            act = bpy.data.actions.get(pose)
         if act is None and auto:
-            # Seit dem neuen Skelett (22.12.2026) liegen keine Aktionen mehr in basis.blend: Vorschau dann in der Ruhelage
-            # / since the new skeleton (22.12.2026) basis.blend holds no actions: preview in the rest pose
-            print("HINWEIS/NOTE: Aktion „%s“ nicht in basis.blend, Ruhelage / action not in basis.blend, rest pose" % pose)
+            print("HINWEIS/NOTE: Aktion „%s“ nicht in animationen.blend, Ruhelage / action not found, rest pose" % pose)
             pose = None
         elif act is None:
-            raise SystemExit("Aktion „%s“ gibt es nicht in basis.blend / no such action" % pose)
+            raise SystemExit("Aktion „%s“ gibt es nicht in animationen.blend / no such action" % pose)
         else:
-            player.animation_data.action = act
+            ad = player.animation_data or player.animation_data_create()
+            ad.action = act
+            if hasattr(ad, "action_slot") and act.slots:
+                ad.action_slot = act.slots[0]
             bpy.context.scene.frame_set(1)
     bpy.context.view_layer.update()
     return pose
