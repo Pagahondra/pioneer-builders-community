@@ -69,7 +69,33 @@
     "RightShoulder",
     "Spine"
    ],
-   "verdeckt_koerper": []
+   "verdeckt_koerper": [],
+   "top_variant": {
+    "slim": [
+     "Acc_backpack_Main",
+     "Acc_backpack_Pocket",
+     "Acc_backpack_Strap",
+     "Acc_backpack_StrapR"
+    ],
+    "snug": [
+     "Acc_backpack_MainSnug",
+     "Acc_backpack_PocketSnug",
+     "Acc_backpack_StrapSnug",
+     "Acc_backpack_StrapRSnug"
+    ],
+    "jacket": [
+     "Acc_backpack_MainJacket",
+     "Acc_backpack_PocketJacket",
+     "Acc_backpack_StrapJacket",
+     "Acc_backpack_StrapRJacket"
+    ],
+    "puffy": [
+     "Acc_backpack_MainPuffy",
+     "Acc_backpack_PocketPuffy",
+     "Acc_backpack_StrapPuffy",
+     "Acc_backpack_StrapRPuffy"
+    ]
+   }
   },
   {
    "id": "Bottom_cargo",
@@ -269,7 +295,8 @@
     "Body_Shoulder",
     "Body_UpperArm",
     "Body_LowerArm"
-   ]
+   ],
+   "bulk": "jacket"
   },
   {
    "id": "Under_short",

@@ -99,6 +99,20 @@ def assemble(part_ids, extra_hide):
             added.append(o)
         bpy.data.collections.remove(coll)
         hides.update(man.get(pid, {}).get("verdeckt_koerper", HIDES.get(slot_of(pid), [])))
+    # Fassungen wie im Spiel: je Oberteil-Dicke (bulk/top_variant) und je Bein (legs_variant) nur eine sichtbar /
+    # variants as in the game: one fit per top thickness (bulk/top_variant) and per legs state (legs_variant)
+    tops = [p for p in part_ids if slot_of(p) in ("Top", "Under")]
+    bulk = next((man[p]["bulk"] for p in tops if man.get(p, {}).get("bulk")), "slim")
+    covered = any("Body_Calf" in man.get(p, {}).get("verdeckt_koerper", HIDES.get(slot_of(p), [])) for p in part_ids)
+    for pid in part_ids:
+        for k, names in man.get(pid, {}).get("top_variant", {}).items():
+            if k != bulk:
+                for n in names:
+                    if n in bpy.data.objects:
+                        bpy.data.objects[n].hide_render = True
+        for n in man.get(pid, {}).get("legs_variant", {}).get("bare" if covered else "covered", []):
+            if n in bpy.data.objects:
+                bpy.data.objects[n].hide_render = True
     for lib in list(bpy.data.libraries):
         bpy.data.libraries.remove(lib)
     for name in hides:
