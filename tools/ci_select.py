@@ -39,7 +39,7 @@ def main():
     for f in files:
         if not os.path.isfile(f):
             continue
-        if f.endswith(".blend") and not (f == "figur/basis.blend" or (f.startswith("figur/vorlage_") and f.count("/") == 1)
+        if f.endswith(".blend") and not (f in ("figur/basis.blend", "figur/animationen.blend") or (f.startswith("figur/vorlage_") and f.count("/") == 1)
                                          or (f.startswith("figur/teile/") and f.count("/") == 2)):
             problems.append("%s: .blend-Dateien gehören nach figur/teile/ (Teile) / .blend files belong in figur/teile/" % f)
         if f.startswith("figur/teile/") and f.endswith(".blend1"):
